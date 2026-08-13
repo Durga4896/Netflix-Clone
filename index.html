@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Netflix Clone</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Google Font -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- =====================================================
+                 VIDEO PLAYER MODAL
+====================================================== -->
+
+<div class="video-modal" id="videoModal">
+
+    <div class="video-player-card">
+
+        <button
+            class="video-close"
+            onclick="closeVideo()"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="video-container">
+
+            <iframe
+                id="movieVideo"
+                src=""
+                title="Movie Trailer"
+                frameborder="0"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+        <div class="video-info">
+
+            <span class="video-label">
+                NOW PLAYING
+            </span>
+
+            <h2 id="videoTitle">
+                Movie Trailer
+            </h2>
+
+            <p id="videoDescription">
+                Enjoy the trailer.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<body>
+
+
+    <!-- =====================================================
+                            NAVBAR
+    ====================================================== -->
+
+    <header class="navbar" id="navbar">
+
+        <div class="logo">
+            NETFLIX
+        </div>
+
+
+        <nav class="nav-links">
+
+            <a href="#home" class="active">
+                Home
+            </a>
+
+            <a href="#trending">
+                Trending
+            </a>
+
+            <a href="#popular">
+                Popular
+            </a>
+
+            <a href="#top-rated">
+                Top Rated
+            </a>
+
+            <div class="language-menu">
+
+                <span>
+                    Languages
+                    <i class="fa-solid fa-chevron-down"></i>
+                </span>
+
+                <div class="language-dropdown">
+
+                    <a href="#english">
+                        English
+                    </a>
+
+                    <a href="#hindi">
+                        Hindi
+                    </a>
+
+                    <a href="#telugu">
+                        Telugu
+                    </a>
+
+                    <a href="#tamil">
+                        Tamil
+                    </a>
+
+                    <a href="#kannada">
+                        Kannada
+                    </a>
+
+                    <a href="#malayalam">
+                        Malayalam
+                    </a>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+
+        <div class="nav-right">
+
+            <button
+                class="search-button"
+                onclick="openSearch()"
+            >
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+
+            <button class="nav-icon">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+
+            <button class="nav-icon">
+                <i class="fa-solid fa-grip"></i>
+            </button>
+
+
+            <div class="profile">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+                         SEARCH OVERLAY
+    ====================================================== -->
+
+    <div
+        class="search-overlay"
+        id="searchOverlay"
+    >
+
+        <button
+            class="search-close"
+            onclick="closeSearch()"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search movies..."
+            >
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </div>
+
+
+        <div
+            class="search-results"
+            id="searchResults"
+        ></div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+                            HERO
+    ====================================================== -->
+
+    <section
+        class="hero"
+        id="home"
+    >
+
+
+        <!--
+            STRANGER THINGS 5 OFFICIAL TRAILER
+
+            Video:
+            https://www.youtube.com/watch?v=ncn84cMWgRA
+
+            autoplay=1
+            mute=1
+            loop=1
+            controls=0
+        -->
+
+
+        <div class="hero-video-wrapper">
+
+            <iframe
+                id="heroVideo"
+                class="hero-video"
+
+                src="https://www.youtube.com/embed/ncn84cMWgRA?autoplay=1&mute=1&loop=1&playlist=ncn84cMWgRA&controls=0&rel=0&modestbranding=1&playsinline=1"
+
+                title="Stranger Things 5 Official Trailer"
+
+                frameborder="0"
+
+                allow="autoplay; encrypted-media; picture-in-picture"
+
+                allowfullscreen
+            >
+            </iframe>
+
+        </div>
+
+
+        <!-- Dark overlay -->
+
+        <div class="hero-overlay"></div>
+
+
+        <!-- Hero content -->
+
+        <div class="hero-content">
+
+
+            <div class="netflix-original">
+
+                <span>
+                    N
+                </span>
+
+                <p>
+                    NETFLIX ORIGINAL
+                </p>
+
+            </div>
+
+
+            <h1>
+                STRANGER<br>
+                THINGS
+            </h1>
+
+
+            <div class="hero-meta">
+
+                <span>
+                    2026
+                </span>
+
+                <span>
+                    16+
+                </span>
+
+                <span>
+                    4 Seasons
+                </span>
+
+                <span class="hd">
+                    HD
+                </span>
+
+            </div>
+
+
+            <p class="hero-description">
+
+                When a young boy disappears, a small town
+                uncovers a mystery involving secret
+                experiments, terrifying supernatural forces,
+                and one strange little girl.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <button
+                    class="play-button"
+                    onclick="playTrailer()"
+                >
+
+                    <i class="fa-solid fa-play"></i>
+
+                    Play
+
+                </button>
+
+
+                <button
+                    class="info-button"
+                    onclick="showInfo()"
+                >
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    More Info
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Sound -->
+
+        <button
+            class="sound-button"
+            id="soundButton"
+            onclick="toggleSound()"
+        >
+
+            <i class="fa-solid fa-volume-xmark"></i>
+
+        </button>
+
+    </section>
+
+
+
+    <!-- =====================================================
+                         MAIN CONTENT
+    ====================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+                        TRENDING
+        ================================================== -->
+
+        <section
+            class="movie-section"
+            id="trending"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    Trending Now
+                </h2>
+
+                <button
+                    onclick="scrollRow('trending-row')"
+                >
+
+                    View All
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+            </div>
+
+
+            <div
+                class="movie-row"
+                id="trending-row"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+                          POPULAR
+        ================================================== -->
+
+        <section
+            class="movie-section"
+            id="popular"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    Popular Movies
+                </h2>
+
+                <button
+                    onclick="scrollRow('popular-row')"
+                >
+
+                    View All
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+            </div>
+
+
+            <div
+                class="movie-row"
+                id="popular-row"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+                         TOP RATED
+        ================================================== -->
+
+        <section
+            class="movie-section"
+            id="top-rated"
+        >
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-label">
+                        FEATURED
+                    </span>
+
+                    <h2>
+                        Top Rated Films
+                    </h2>
+
+                </div>
+
+
+                <button
+                    onclick="scrollRow('top-rated-row')"
+                >
+
+                    View All
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+            </div>
+
+
+            <div
+                class="movie-row"
+                id="top-rated-row"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+                          ENGLISH
+        ================================================== -->
+
+        <section
+            class="movie-section"
+            id="english"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    🇬🇧 English Movies
+                </h2>
+
+                <button
+                    onclick="scrollRow('english-row')"
+                >
+                    View All
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+
+            <div
+                class="movie-row"
+                id="english-row"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+                           HINDI
+        ================================================== -->
+
+        <section
+            class="movie-section"
+            id="hindi"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    🇮🇳 Hindi Movies
+                </h2>
+
+                <button
+                    onclick="scrollRow('hindi-row')"
+                >
+                    View All
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+
+            <div
+                class="movie-row"
+                id="hindi-row"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+                          TELUGU
+        ================================================== -->
+
+        <section
+            class="movie-section"
+            id="telugu"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    🇮🇳 Telugu Movies
+                </h2>
+
+                <button
+                    onclick="scrollRow('telugu-row')"
+                >
+                    View All
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+
+            <div
+                class="movie-row"
+                id="telugu-row"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+                           TAMIL
+        ================================================== -->
+
+        <section
+            class="movie-section"
+            id="tamil"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    🇮🇳 Tamil Movies
+                </h2>
+
+                <button
+                    onclick="scrollRow('tamil-row')"
+                >
+                    View All
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+
+            <div
+                class="movie-row"
+                id="tamil-row"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+                          KANNADA
+        ================================================== -->
+
+        <section
+            class="movie-section"
+            id="kannada"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    🇮🇳 Kannada Movies
+                </h2>
+
+                <button
+                    onclick="scrollRow('kannada-row')"
+                >
+                    View All
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+
+            <div
+                class="movie-row"
+                id="kannada-row"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+                         MALAYALAM
+        ================================================== -->
+
+        <section
+            class="movie-section"
+            id="malayalam"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    🇮🇳 Malayalam Movies
+                </h2>
+
+                <button
+                    onclick="scrollRow('malayalam-row')"
+                >
+                    View All
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+
+            <div
+                class="movie-row"
+                id="malayalam-row"
+            ></div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+                           FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <div class="footer-logo">
+            NETFLIX
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="#">
+                Audio and Subtitles
+            </a>
+
+            <a href="#">
+                Help Center
+            </a>
+
+            <a href="#">
+                Privacy
+            </a>
+
+            <a href="#">
+                Terms of Use
+            </a>
+
+        </div>
+
+
+        <p>
+            Netflix-inspired frontend project
+        </p>
+
+        <p class="small">
+            No movie API required.
+        </p>
+
+
+        <div class="social-icons">
+
+            <i class="fa-brands fa-github"></i>
+
+            <i class="fa-brands fa-linkedin"></i>
+
+            <i class="fa-brands fa-instagram"></i>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+                         MOVIE MODAL
+    ====================================================== -->
+
+    <div
+        class="modal"
+        id="movieModal"
+    >
+
+        <div
+            class="movie-modal"
+            id="movieModalContent"
+        ></div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+                         INFO MODAL
+    ====================================================== -->
+
+    <div
+        class="modal"
+        id="infoModal"
+    >
+
+        <div class="info-modal">
+
+            <button
+                class="close-modal"
+                onclick="closeInfo()"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+            <span class="section-label">
+                NETFLIX ORIGINAL
+            </span>
+
+
+            <h2>
+                Stranger Things
+            </h2>
+
+
+            <p>
+
+                Stranger Things is a science-fiction
+                horror drama series set in the fictional
+                town of Hawkins, Indiana.
+
+            </p>
+
+
+            <button
+                class="play-button"
+                onclick="playTrailer()"
+            >
+
+                <i class="fa-solid fa-play"></i>
+
+                Watch Trailer
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
